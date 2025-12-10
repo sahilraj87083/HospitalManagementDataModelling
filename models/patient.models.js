@@ -42,7 +42,13 @@ const patientSchema = new mongoose.Schema({
     admittedIn : {
         type : mongoose.Schema.Types.ObjectId,
         ref : 'Hospital'
-    }
+    },
+    underTreatmentWithDoctor : [
+        {
+            type : mongoose.Schema.Types.ObjectId,
+            ref : 'Doctor'
+        }
+    ]
 },{timestamps: true})
 
 export const Patient = mongoose.model("Patient", patientSchema)
